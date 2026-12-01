@@ -1,0 +1,10 @@
+{
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "dev-server",
+      "command": "npm run serve",
+      "description": "Local dev server for checking UI with screenshots."
+    }
+  ]
+}
