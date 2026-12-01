@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 // Cursor beforeShellExecution hook: keeps releases behind Kyle's approval.
 // Runs locally and in Cloud Agents. Reads {"command": "..."} on stdin, prints a permission decision.
+// Cloud Agents treat "ask" as allow (tested 1 Dec 2026), so in the cloud every "ask" becomes "deny".
+import { existsSync } from 'node:fs';
+
+const IN_CLOUD = process.platform === 'linux' && existsSync('/opt/cursor');
 
 const DENY_RULES = [
   { pattern: /\bgit\s+push\b.*\b(main|master)\b/, reason: 'pushing to main' },
@@ -29,6 +33,13 @@ function decide(command) {
     };
   }
   const ask = ASK_RULES.find((rule) => rule.pattern.test(command));
+  if (ask && IN_CLOUD) {
+    return {
+      permission: 'deny',
+      user_message: `Blocked in the cloud: ${ask.reason}. Kyle runs this from the Mac.`,
+      agent_message: `Blocked by .cursor/hooks/guard-releases.mjs: ${ask.reason} is not allowed from Cloud Agents. Stop and tell Kyle exactly what you would run and why.`,
+    };
+  }
   if (ask) {
     return {
       permission: 'ask',
