@@ -137,3 +137,28 @@ Rules (tokens in `site.css`; `tokens.css` and `--c-charcoal` are untouched becau
 - **Rhythm:** section padding one step tighter; a hairline separates treatments and reviews, which share the white ground. Footer is two columns up to 1100px.
 
 Checks: `node tasks/checks/site-checks.mjs` (new, one script covering the earlier interaction, cookie, contrast, keyboard, no-JS and app checks): 51/51 on the live site before the change; 47/47 on the branch locally, with the two app checks live-only. Words, links, ids, images, the 17 treatment rows and the JSON-LD are identical on all four pages.
+
+## Round 2 on the v3 branch: gap review and first improvements (2026-11-13, not committed or live)
+
+Kyle asked what the site is missing compared with a professional 2026 skin clinic site, then to keep improving. Research (design-researcher, text-only fetches of Heyday, Glow Bar, Skin Spirit and one Harley Street clinic page; no layouts seen, UK comparison weak) found these common patterns: repeated booking calls to action, a first-visit hook, treatment pages, concern-based browsing (secondary), named testimonials, credential claims. The Skin Den already has a pinned phone booking bar (the research missed it) and shows prices, which only one of the four sites did.
+
+Built in this round (v3 alone is saved as `tasks/v3-clean.patch`):
+- **Before you book** in section 2: Rachel's own answers to three FAQ questions (new client, downtime, courses), word for word from the FAQ page, beside the statement. The Skin Consultation name links to its row. "Read all questions" links to the FAQ page.
+- **Looking for help with** in the treatments header: concern links, each pointing to the treatment whose approved description names that concern. Acne goes to the acne treatment, pigmentation to Chemical Peel, scarring and fine lines to Microneedling, hydration and firmness to the Skin Boosters category, the eye area to Vitaran Eyes, and "Not sure" to Leave It Up To Rachel. A row reached this way is marked for a moment.
+- **Booking panel:** a "Frequently asked" link.
+- New row ids: `t-skin-consultation`, `t-leave-it-up-to-rachel`, `t-microneedling`, `t-chemical-peel`, `t-vitaran-eyes`.
+
+New wording for Rachel to approve: "Read all questions", "Looking for help with", "Acne & breakouts", "Pigmentation", "Scarring & fine lines", "Hydration & firmness", "The eye area", "Not sure", and the concern-to-treatment pairings themselves (they read like advice).
+
+Needs Rachel before it can be built:
+- treatment pages with what each is for, downtime, results timeline and aftercare (also the biggest search opportunity);
+- a Google Business Profile or review link, so ratings have a source;
+- opening hours and service area;
+- any first-visit offer or patch-test policy;
+- a deposit decision.
+
+Also for Rachel: two additions reverse choices she made. She moved the FAQ to its own page in August so the homepage ends with reviews ("Before you book" brings three answers back), and in v1.2 she cut the treatments section to one heading with no intro (the concern row adds to that header). The first-visit section also mixes voices: the lead says "Rachel builds", her FAQ answers say "I'll" and "We'll".
+
+A row reached by a link is marked with a short tint; under reduced motion the tint stays while the row has focus, and keyboard focus keeps a visible ring.
+
+Checks: `node tasks/checks/site-checks.mjs` now 64/64 locally, two runs in a row, with the two app checks live-only. Every approved homepage string is still present word for word; rows, JSON-LD and images unchanged.

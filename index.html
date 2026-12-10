@@ -244,11 +244,19 @@ document.documentElement.className = document.documentElement.className.replace(
   @keyframes lens-settle { from { scale: 1.12; } to { scale: 1; } }
 
   /* ── Every treatment starts with your skin ────────────────────────── */
-  .room__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 40px clamp(40px, 6vw, 96px); align-items: end; }
+  .room__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(48px, 7vw, 120px); align-items: start; }
   .statement { max-width: 12ch; font-size: var(--t-section); font-weight: 600; font-variation-settings: "opsz" 144; line-height: 0.98; letter-spacing: -0.032em; }
-  .room__copy { padding-bottom: 0.6vw; }
-  .room__copy .lead { max-width: 36ch; }
+  .room__copy .lead { max-width: 36ch; margin-top: clamp(20px, 2.4vw, 32px); }
   .room__copy .link { margin-top: 18px; }
+  @media (min-width: 901px) and (min-height: 700px) { .room__copy { position: sticky; top: calc(var(--nav-h) + 28px); } }
+  /* First-visit questions, answered in Rachel's words (the same answers as the FAQ page) */
+  .firstvisit__title { margin-bottom: 8px; font: 600 var(--t-ui)/1.4 var(--font-sans); color: var(--ink); }
+  .firstvisit__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-ink); }
+  .firstvisit__item { padding: clamp(22px, 2.2vw, 30px) 0; border-bottom: 1px solid var(--line-ink); }
+  .firstvisit__q { margin: 0 0 10px; font: 400 var(--t-serif-lead)/1.25 var(--font-serif); letter-spacing: -0.012em; color: var(--ink); }
+  .firstvisit__a { max-width: 58ch; color: var(--ink-soft); }
+  .firstvisit__a a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 4px; }
+  .firstvisit__more { margin-top: 14px; }
   /* The words come into focus as the line is scrolled to: bringing the lamp close. Each word starts as the
      line first touches the bottom of the screen and finishes a little after the one before. No backwards
      fill, so away from that moment the text rests at full strength. */
@@ -260,7 +268,7 @@ document.documentElement.className = document.documentElement.className.replace(
   }
   @keyframes word-focus { from { opacity: 0.14; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
   @media (max-width: 900px) {
-    .room__grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .room__grid { grid-template-columns: 1fr; gap: 40px; }
   }
 
   /* ── Meet Rachel ──────────────────────────────────────────────────── */
@@ -308,6 +316,36 @@ document.documentElement.className = document.documentElement.className.replace(
   /* The bottom padding keeps the tail of the p inside the title's box, clear of the switcher's frosted band */
   .treatments__title { padding-bottom: 0.18em; font-size: var(--t-section); color: var(--t-ink); }
   .treatments .btn--primary { background: var(--t-ink); color: #FFFFFF; }
+  /* Concern links: each opens the treatment whose description names that concern (or the category,
+     where every treatment in it does) */
+  .concerns { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: clamp(12px, 1.6vw, 20px); }
+  .concerns__title { font: 500 var(--t-ui)/1.4 var(--font-sans); color: var(--t-body); }
+  .concerns__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .concern {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+    border: 1px solid var(--line-ink-strong); border-radius: var(--r-pill);
+    font: 500 var(--t-meta)/1 var(--font-sans); color: var(--t-ink); text-decoration: none; white-space: nowrap;
+    transition: background-color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
+  }
+  .concern:hover { border-color: var(--t-ink); background: #F7F6F3; }
+  @media (max-width: 600px) {
+    .concerns { display: block; }
+    .concerns__title { margin-bottom: 10px; }
+    /* One row that scrolls sideways, running to the screen edge */
+    .concerns__list { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--sheet-pad)); padding: 2px var(--sheet-pad); scrollbar-width: none; }
+    .concerns__list::-webkit-scrollbar { display: none; }
+  }
+  /* A treatment reached from a concern link (or any deep link) is marked for a moment */
+  .item:focus { outline: none; }
+  .item:focus-visible { outline: 2px solid var(--t-ink); outline-offset: 6px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .item:focus { animation: row-mark 2200ms var(--ease-out); }
+  }
+  /* Without motion the mark stays put while the row has focus */
+  @media (prefers-reduced-motion: reduce) {
+    .item:focus { background-color: #F4F1EA; box-shadow: -14px 0 0 #F4F1EA, 14px 0 0 #F4F1EA; }
+  }
+  @keyframes row-mark { 0%, 30% { background-color: #F4F1EA; box-shadow: -14px 0 0 #F4F1EA, 14px 0 0 #F4F1EA; } 100% { background-color: transparent; box-shadow: -14px 0 0 transparent, 14px 0 0 transparent; } }
   .treatments .btn--primary:hover { background: #2B2926; }
 
   /* Category switcher: a segmented control whose white pill slides to the chosen category. It stays
@@ -613,10 +651,28 @@ document.documentElement.className = document.documentElement.className.replace(
 <!-- The clinic philosophy, stated once. -->
 <section class="section room" id="clinic" aria-labelledby="room-title">
   <div class="container room__grid">
-    <h2 class="statement" id="room-title"><span class="w" style="--i:0">Every</span> <span class="w" style="--i:1">treatment</span> <span class="w" style="--i:2">starts</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">your</span> <span class="w" style="--i:5">skin.</span></h2>
     <div class="room__copy">
+      <h2 class="statement" id="room-title"><span class="w" style="--i:0">Every</span> <span class="w" style="--i:1">treatment</span> <span class="w" style="--i:2">starts</span> <span class="w" style="--i:3">with</span> <span class="w" style="--i:4">your</span> <span class="w" style="--i:5">skin.</span></h2>
       <p class="lead">Each appointment begins with a thorough skin analysis in a calm, private space. From there, Rachel builds a plan around what your skin needs.</p>
       <a class="link link--arrow" href="#treatments">View treatments <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>
+    </div>
+    <div class="firstvisit">
+      <h3 class="firstvisit__title" id="firstvisit-title">Before you book</h3>
+      <ul class="firstvisit__list" aria-labelledby="firstvisit-title">
+        <li class="firstvisit__item">
+          <p class="firstvisit__q">I’m a new client — where do I start?</p>
+          <p class="firstvisit__a">Start with the <a href="#t-skin-consultation">Skin Consultation &amp; Advanced Facial (£60)</a>. We’ll talk through your skin, your goals and what you’d like to achieve, then create a personalised plan.</p>
+        </li>
+        <li class="firstvisit__item">
+          <p class="firstvisit__q">Will there be downtime?</p>
+          <p class="firstvisit__a">Most treatments have little to no downtime. If your treatment may cause redness, dryness or sensitivity, I’ll explain exactly what to expect beforehand.</p>
+        </li>
+        <li class="firstvisit__item">
+          <p class="firstvisit__q">Do I need to commit to a course?</p>
+          <p class="firstvisit__a">No. Treatments can be booked individually. If I recommend a course, I’ll explain why and you can decide what feels right for you.</p>
+        </li>
+      </ul>
+      <a class="link link--arrow firstvisit__more" href="faq.html">Read all questions <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5"/></svg></a>
     </div>
   </div>
 </section>
@@ -651,6 +707,17 @@ document.documentElement.className = document.documentElement.className.replace(
     <div class="treatments__head">
       <h2 class="treatments__title display" id="treatments-title">Treatments &amp; prices</h2>
       <a class="btn btn--primary treatments__cta" href="#book">Book a consultation</a>
+      <nav class="concerns" aria-labelledby="concerns-title">
+        <p class="concerns__title" id="concerns-title">Looking for help with</p>
+        <ul class="concerns__list">
+          <li><a class="concern" href="#acne">Acne &amp; breakouts</a></li>
+          <li><a class="concern" href="#t-chemical-peel">Pigmentation</a></li>
+          <li><a class="concern" href="#t-microneedling">Scarring &amp; fine lines</a></li>
+          <li><a class="concern" href="#panel-boosters">Hydration &amp; firmness</a></li>
+          <li><a class="concern" href="#t-vitaran-eyes">The eye area</a></li>
+          <li><a class="concern" href="#t-leave-it-up-to-rachel">Not sure</a></li>
+        </ul>
+      </nav>
     </div>
     <div class="menu" id="treatment-menu">
       <div class="tabs-bar">
@@ -664,7 +731,7 @@ document.documentElement.className = document.documentElement.className.replace(
       <div class="menu__body">
         <div class="menu__panel" role="tabpanel" id="panel-facials" aria-labelledby="tab-facials" tabindex="0">
           <p class="label menu__cat">Facials</p>
-          <div class="item">
+          <div class="item" id="t-skin-consultation" tabindex="-1">
             <p class="item__tag">Start here</p>
             <h3 class="item__name">Skin Consultation &amp; Advanced Facial</h3>
             <p class="item__price">£60</p>
@@ -692,7 +759,7 @@ document.documentElement.className = document.documentElement.className.replace(
               <span class="item__results-label">Client before &amp; afters</span>
             </div>
           </div>
-          <div class="item">
+          <div class="item" id="t-leave-it-up-to-rachel" tabindex="-1">
             <p class="item__tag">Bespoke</p>
             <h3 class="item__name">Leave It Up To Rachel</h3>
             <p class="item__price item__price--text">Treatment Dependent</p>
@@ -707,7 +774,7 @@ document.documentElement.className = document.documentElement.className.replace(
             <p class="item__price">£60</p>
             <p class="item__desc">Electroporation helps infuse targeted serums for hydration, radiance and overall skin health.</p>
           </div>
-          <div class="item">
+          <div class="item" id="t-microneedling" tabindex="-1">
             <h3 class="item__name">Microneedling</h3>
             <p class="item__price">£80</p>
             <p class="item__desc">Stimulates collagen to improve uneven texture, scarring, fine lines and overall skin quality.</p>
@@ -717,7 +784,7 @@ document.documentElement.className = document.documentElement.className.replace(
             <p class="item__price">£115</p>
             <p class="item__desc">Microneedling paired with polynucleotides to support repair, especially for texture and scarring.</p>
           </div>
-          <div class="item">
+          <div class="item" id="t-chemical-peel" tabindex="-1">
             <h3 class="item__name">Chemical Peel</h3>
             <p class="item__price">£65</p>
             <p class="item__desc">A peel chosen for your skin to target acne, congestion, pigmentation, dullness or uneven texture.</p>
@@ -766,7 +833,7 @@ document.documentElement.className = document.documentElement.className.replace(
 
         <div class="menu__panel" role="tabpanel" id="panel-polynucleotides" hidden aria-labelledby="tab-polynucleotides" tabindex="0">
           <p class="label menu__cat">Polynucleotides</p>
-          <div class="item">
+          <div class="item" id="t-vitaran-eyes" tabindex="-1">
             <h3 class="item__name">Vitaran Eyes</h3>
             <p class="item__price">£120</p>
             <p class="item__desc">A polynucleotide treatment for the delicate eye area, supporting regeneration, hydration and elasticity.</p>
@@ -813,6 +880,7 @@ document.documentElement.className = document.documentElement.className.replace(
         <p class="panel__help">Online booking opens in a new tab. If it is unavailable, use WhatsApp and Rachel can arrange your appointment directly.</p>
 
         <div class="panel__links">
+          <a class="link" href="faq.html">Frequently asked</a>
           <a class="link" href="/account/">Your account</a>
           <a class="link" href="tel:+447568602861">Call · 07568 602861</a>
         </div>
