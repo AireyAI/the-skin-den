@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "skin-den-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["preview-safe.mjs"],
+      "port": 4318
+    }
+  ]
+}
