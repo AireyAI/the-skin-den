@@ -23,6 +23,7 @@ exclude:
   - package-lock.json
   - tailwind.config.js
   - serve.mjs
+  - preview-safe.mjs
   - render_og.mjs
   - diagnose_scroll.mjs
   - verify_fab.mjs
